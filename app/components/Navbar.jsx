@@ -3,11 +3,29 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { useState } from "react";
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
+import { ChevronDownIcon } from '@heroicons/react/20/solid'
 
 export default function Navbar() {
   const pathname = usePathname().replace(/\/$/, "");
   const { data: session, status } = useSession();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+
+  const browseLinks = [
+    { href: "/stats", label: "Stats" },
+    { href: "/games", label: "Games" },
+    { href: "/players", label: "Players" },
+    { href: "/teams", label: "Teams" },
+  ];
+
+  const addLinks = [
+    { href: "/addStats", label: "Add Stats" },
+    { href: "/addGame", label: "Add Game" },
+    { href: "/addPlayer", label: "Add Player" },
+    { href: "/addTeam", label: "Add Team" },
+  ]
+
 
   const links = [
     { href: "/teams", label: "Teams" },
@@ -35,58 +53,63 @@ export default function Navbar() {
       <div className="navbar-end gap-4">
         {status === "authenticated" && (
           <>
-            <ul className="menu menu-horizontal px-1 hidden lg:flex">
-              {links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={pathname === link.href ? "active" : ""}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <Menu as="div" className="relative inline-block">
+              <MenuButton className="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs inset-ring-1 inset-ring-gray-300 hover:bg-gray-50">
+                Add
+                <ChevronDownIcon aria-hidden="true" className="-mr-1 size-5 text-gray-400" />
+              </MenuButton>
 
-            <div className="dropdown dropdown-end lg:hidden">
-              <div
-                tabIndex={0}
-                className="btn btn-ghost"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
+              <MenuItems
+                transition
+                className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg outline-1 outline-black/5 transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                </svg>
-              </div>
-              {isMenuOpen && (
-                <ul
-                  tabIndex={0}
-                  className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
-                >
-                  {links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className={pathname === link.href ? "active" : ""}
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+                <div className="py-1">
+                    {
+                      addLinks.map((link) => (
+                        <MenuItem key={link.href}>
+                          <Link
+                            href={link.href}
+                            className="block px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-100 data-focus:text-gray-900 data-focus:outline-hidden"
+                          >
+                          {link.label}
+                          </Link>
+                        </MenuItem>
+                      ))
+
+                    }
+              
+                </div>
+              </MenuItems>
+            </Menu>
+            <Menu as="div" className="relative inline-block">
+              <MenuButton className="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs inset-ring-1 inset-ring-gray-300 hover:bg-gray-50">
+                Browse
+                <ChevronDownIcon aria-hidden="true" className="-mr-1 size-5 text-gray-400" />
+              </MenuButton>
+
+              <MenuItems
+                transition
+                className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg outline-1 outline-black/5 transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
+              >
+                <div className="py-1">
+                    {
+                      browseLinks.map((link) => (
+                        <MenuItem key={link.href}>
+                          <Link
+                            href={link.href}
+                            className="block px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-100 data-focus:text-gray-900 data-focus:outline-hidden"
+                          >
+                          {link.label}
+                          </Link>
+                        </MenuItem>
+                      ))
+
+                    }
+                 
+              
+                </div>
+              </MenuItems>
+            </Menu>
 
             <div className="dropdown dropdown-end">
               <div tabIndex={0} className="btn btn-ghost gap-2">
