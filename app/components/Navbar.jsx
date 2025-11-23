@@ -12,6 +12,7 @@ export default function Navbar() {
   const links = [
     { href: "/teams", label: "Teams" },
     { href: "/players", label: "Players" },
+    { href: "/stats", label: "Stats" },
     { href: "/addStats", label: "Add Stats" },
     { href: "/addPlayer", label: "Add Player" },
     { href: "/addTeam", label: "Add Team" },

@@ -94,6 +94,26 @@ export default function EditTeamPage() {
     }
   };
 
+  const handleDelete = async () => {
+    if (
+      !confirm(
+        "Are you sure you want to delete this team? This cannot be undone."
+      )
+    )
+      return;
+    try {
+      const res = await fetch(`/api/teams/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || "Failed to delete team");
+      }
+      router.push(`/teams`);
+    } catch (err) {
+      console.error("Team delete error:", err);
+      alert("Failed to delete team");
+    }
+  };
+
   return (
     <main className="p-6 max-w-2xl mx-auto">
       <h1 className="text-2xl font-bold mb-4">Edit Team</h1>
@@ -158,6 +178,17 @@ export default function EditTeamPage() {
           </button>
         </div>
       </form>
+      <div className="mt-6 border-t pt-4">
+        <h2 className="text-lg font-semibold text-red-600">Danger Zone</h2>
+        <p className="text-sm text-gray-600 mb-3">
+          Delete this team and its references. This action is permanent.
+        </p>
+        <div>
+          <button className="btn btn-error" onClick={handleDelete}>
+            Delete Team
+          </button>
+        </div>
+      </div>
     </main>
   );
 }

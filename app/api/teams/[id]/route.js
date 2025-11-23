@@ -120,3 +120,36 @@ export async function PATCH(req, ctx) {
     );
   }
 }
+
+export async function DELETE(req, ctx) {
+  try {
+    await dbConnect();
+    const session = await getServerSession(authOptions);
+    if (!session) {
+      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const params = ctx?.params ? await ctx.params : {};
+    const { id } = params || {};
+    if (!id)
+      return Response.json({ error: "Missing team id" }, { status: 400 });
+
+    const team = await Team.findById(id);
+    if (!team)
+      return Response.json({ error: "Team not found" }, { status: 404 });
+
+    if (team.createdBy.toString() !== session.user.id) {
+      return Response.json({ error: "Unauthorized" }, { status: 403 });
+    }
+
+    await Team.findByIdAndDelete(id);
+
+    return Response.json({ success: true }, { status: 200 });
+  } catch (err) {
+    console.error("Team DELETE error:", err);
+    return Response.json(
+      { error: err.message || "server error" },
+      { status: 500 }
+    );
+  }
+}

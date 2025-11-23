@@ -32,6 +32,22 @@ export default function GameDetailPage() {
   if (error) return <p className="p-4 text-red-500">Error: {error}</p>;
   if (!game) return <p className="p-4">Game not found.</p>;
 
+  const handleDelete = async () => {
+    if (!confirm("Delete this game? This cannot be undone.")) return;
+    try {
+      const res = await fetch(`/api/games/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || "Failed to delete game");
+      }
+      // navigate back to games list
+      window.location.href = "/games";
+    } catch (err) {
+      console.error(err);
+      alert("Failed to delete game");
+    }
+  };
+
   return (
     <div className="p-6">
       <h1 className="text-2xl font-semibold mb-4">Game Details</h1>
@@ -52,6 +68,11 @@ export default function GameDetailPage() {
           <strong>Team B:</strong> {game.teamB?.name || "Unknown"}
           points: {game.pointsB}
         </p>
+      </div>
+      <div className="mt-4">
+        <button className="btn btn-error" onClick={handleDelete}>
+          Delete Game
+        </button>
       </div>
     </div>
   );

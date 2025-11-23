@@ -112,6 +112,8 @@ export default function Home() {
         </div>
       </div>
 
+      <div></div>
+
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 mt-15 px-10 justify-evenly">
         <div className="justify-center">
           <h2 className="text-xl font-semibold mb-2">
